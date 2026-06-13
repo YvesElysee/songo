@@ -1,0 +1,97 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 30% 20%,#2e1c0c,#0d0604);font-family:'Outfit','Helvetica Neue',Arial,sans-serif;color:#f5f5f5;margin:0;padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh;overflow-x:hidden}
+
+#ecran-lobby{display:flex;justify-content:center;align-items:center;min-height:80vh;width:100%;animation:fadeIn .6s ease}
+.lobby-contenu{text-align:center;max-width:420px;width:100%}
+.logo-cercle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#d4a373,#8b5e34);display:inline-flex;justify-content:center;align-items:center;box-shadow:0 12px 40px rgba(212,163,115,.3),inset 0 -4px 8px rgba(0,0,0,.3);animation:pulse-glow 2s ease-in-out infinite;margin-bottom:24px}
+.logo-cercle span{font-size:48px;font-weight:800;color:#140b04}
+.lobby-titre{font-size:42px;font-weight:800;color:#d4a373;text-transform:uppercase;letter-spacing:6px;text-shadow:0 4px 12px rgba(0,0,0,.6);margin-bottom:4px}
+.lobby-sous-titre{font-size:13px;color:#a3b18a;text-transform:uppercase;letter-spacing:3px;margin-bottom:36px}
+.lobby-statut{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 28px;background:rgba(255,255,255,.05);border:1px solid rgba(212,163,115,.15);border-radius:12px;backdrop-filter:blur(8px);margin-bottom:20px}
+.loader-pulse{width:12px;height:12px;border-radius:50%;background:#d4a373;animation:pulse-dot 1.4s ease-in-out infinite}
+#lobby-texte-statut{font-size:14px;color:#ccd5ae;font-weight:600}
+.lobby-info{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 20px;background:rgba(46,125,50,.15);border:1px solid rgba(46,125,50,.3);border-radius:10px;margin-bottom:20px}
+.badge-role{background:linear-gradient(135deg,#2e7d32,#4caf50);color:#fff;font-weight:700;font-size:13px;padding:4px 12px;border-radius:20px;letter-spacing:1px}
+#lobby-role-texte{font-size:14px;color:#a5d6a7;font-weight:600}
+#lobby-attente p{color:#ccd5ae;font-size:14px;margin-bottom:6px}
+.lobby-hint{font-size:12px!important;color:#7a8a6a!important;font-style:italic}
+.attente-animation{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.graine-bounce{width:14px;height:14px;border-radius:50%;background:#d4a373;animation:bounce-grain 1.4s ease-in-out infinite}
+.graine-bounce.delay-1{animation-delay:.2s}
+.graine-bounce.delay-2{animation-delay:.4s}
+
+#wrapper-principal{width:100%;max-width:900px;text-align:center;animation:fadeIn .5s ease}
+header h1{font-size:36px;font-weight:800;color:#d4a373;text-transform:uppercase;letter-spacing:4px;text-shadow:0 4px 6px rgba(0,0,0,.6)}
+.subtitle{font-size:13px;color:#a3b18a;margin:5px 0 20px;text-transform:uppercase;letter-spacing:2px}
+
+#barre-info{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:8px;margin-bottom:16px;font-size:12px}
+#indicateur-ping,#statut-connexion{display:flex;align-items:center;gap:6px}
+.ping-dot{width:8px;height:8px;border-radius:50%;background:#4caf50;animation:pulse-dot 2s ease-in-out infinite}
+#ping-valeur{color:#a3b18a;font-family:monospace;font-weight:600}
+.connexion-dot{width:8px;height:8px;border-radius:50%;transition:background .3s}
+.connexion-dot.en-ligne{background:#4caf50}
+.connexion-dot.hors-ligne{background:#e53935}
+#texte-connexion{color:#a3b18a;font-weight:600}
+
+#panneau-notification{background:linear-gradient(90deg,#b71c1c,#e53935);color:#fff;padding:12px 25px;border-radius:8px;font-weight:700;margin-bottom:20px;box-shadow:0 8px 16px rgba(0,0,0,.4);border:2px solid #ff8a80;font-size:14px;transition:all .3s ease;animation:slideDown .3s ease}
+.hidden{display:none!important}
+
+#tableau-scores{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#3d2511,#2a1709);padding:15px 30px;border-radius:12px;border:3px solid #5c3a21;margin-bottom:25px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.bloc-score{display:flex;flex-direction:column}
+.bloc-score .label{font-size:11px;text-transform:uppercase;color:#ccd5ae;letter-spacing:1px}
+.bloc-score .valeur{font-size:36px;font-weight:700;color:#faedcd;transition:transform .2s}
+#affichage-central-tour{font-size:14px;font-weight:700;background:#e63946;padding:10px 24px;border-radius:24px;box-shadow:inset 0 2px 4px rgba(0,0,0,.3),0 4px 12px rgba(230,57,70,.3);transition:all .3s ease;letter-spacing:.5px}
+
+#plateau-songo-bois{background:#5c3a21 url('https://www.transparenttextures.com/patterns/wood-pattern.png');padding:30px;border-radius:25px;box-shadow:0 25px 60px rgba(0,0,0,.8),inset 0 4px 10px rgba(255,255,255,.15);border:8px solid #3e2411}
+.bordure-interne{border:3px dashed rgba(52,31,14,.6);padding:15px;border-radius:18px}
+.territoire-rangee{display:flex;justify-content:space-around;margin:10px 0}
+.axe-central-bois{height:12px;background:linear-gradient(90deg,#1a0f07,#2b1a0e,#1a0f07);border-radius:6px;margin:20px 0;box-shadow:inset 0 3px 5px rgba(0,0,0,.6)}
+
+.case-trou{width:80px;height:80px;background:radial-gradient(circle at 40% 35%,#352010,#1a0d06 80%);border-radius:50%;position:relative;display:flex;justify-content:center;align-items:center;cursor:pointer;box-shadow:inset 0 12px 18px rgba(0,0,0,.85),0 2px 3px rgba(255,255,255,.08);transition:all .25s cubic-bezier(.175,.885,.32,1.275)}
+.case-trou:hover{transform:scale(1.05)}
+.case-active{border:3px solid #d4a373;box-shadow:inset 0 12px 15px rgba(0,0,0,.85),0 0 20px rgba(212,163,115,.5);animation:pulse-case 1.5s ease-in-out infinite}
+.case-verrouillee{cursor:not-allowed!important;opacity:.55}
+.case-verrouillee:hover{transform:none}
+.compteur-graines{font-size:28px;font-weight:700;color:#faedcd;text-shadow:0 2px 4px rgba(0,0,0,.9);z-index:2;transition:transform .15s ease}
+.compteur-graines.pop{transform:scale(1.4)}
+.index-label{position:absolute;top:-18px;font-size:10px;color:#a3b18a;font-weight:700;text-transform:uppercase}
+#camp-nord .index-label{top:unset;bottom:-18px}
+
+.zone-actions{margin-top:25px}
+#btn-recommencer{background:linear-gradient(135deg,#d4a373,#b8854a);color:#140b04;border:none;padding:14px 36px;font-size:14px;font-weight:700;text-transform:uppercase;border-radius:8px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4);transition:all .25s ease;letter-spacing:1px;font-family:'Outfit',sans-serif}
+#btn-recommencer:hover{background:linear-gradient(135deg,#faedcd,#d4a373);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#btn-recommencer:active{transform:translateY(0)}
+#statut-terminal{font-size:11px;color:#7a8a6a;margin-top:15px;font-family:monospace;letter-spacing:.5px}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse-glow{0%,100%{box-shadow:0 12px 40px rgba(212,163,115,.3),inset 0 -4px 8px rgba(0,0,0,.3)}50%{box-shadow:0 12px 60px rgba(212,163,115,.5),inset 0 -4px 8px rgba(0,0,0,.3)}}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+@keyframes pulse-case{0%,100%{box-shadow:inset 0 12px 15px rgba(0,0,0,.85),0 0 15px rgba(212,163,115,.4)}50%{box-shadow:inset 0 12px 15px rgba(0,0,0,.85),0 0 28px rgba(212,163,115,.7)}}
+@keyframes bounce-grain{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+@media(max-width:700px){
+body{padding:10px}
+header h1{font-size:24px;letter-spacing:2px}
+.subtitle{font-size:11px}
+#tableau-scores{padding:10px 14px;flex-direction:column;gap:8px}
+.bloc-score .valeur{font-size:28px}
+#affichage-central-tour{font-size:12px;padding:8px 16px;order:-1}
+#plateau-songo-bois{padding:14px;border-width:5px;border-radius:16px}
+.bordure-interne{padding:8px}
+.case-trou{width:42px;height:42px}
+.compteur-graines{font-size:16px}
+.index-label{font-size:8px;top:-14px}
+#camp-nord .index-label{bottom:-14px}
+.axe-central-bois{height:8px;margin:10px 0}
+#btn-recommencer{padding:10px 24px;font-size:12px}
+#barre-info{font-size:10px;padding:6px 10px}
+.lobby-titre{font-size:30px}
+.logo-cercle{width:72px;height:72px}
+.logo-cercle span{font-size:36px}
+}
+@media(max-width:400px){
+.case-trou{width:36px;height:36px}
+.compteur-graines{font-size:14px}
+#plateau-songo-bois{padding:10px}
+}

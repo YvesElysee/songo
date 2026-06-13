@@ -1,0 +1,5 @@
+node_modules/
+etat_jeu.json
+.env
+.DS_Store
+*.log

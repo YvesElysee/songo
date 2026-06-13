@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Songho — Jeu Traditionnel Multijoueur</title>
+    <meta name="description" content="Jouez au Songo en ligne en temps réel contre un adversaire. Jeu de stratégie traditionnel camerounais.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============ LOBBY : ÉCRAN D'ATTENTE ============ -->
+    <div id="ecran-lobby">
+        <div class="lobby-contenu">
+            <div class="lobby-logo">
+                <div class="logo-cercle">
+                    <span>S</span>
+                </div>
+            </div>
+            <h1 class="lobby-titre">Songho</h1>
+            <p class="lobby-sous-titre">Jeu de Stratégie Traditionnel</p>
+            
+            <div class="lobby-statut">
+                <div class="loader-pulse"></div>
+                <span id="lobby-texte-statut">Connexion au serveur...</span>
+            </div>
+
+            <div id="lobby-info-role" class="lobby-info hidden">
+                <span class="badge-role" id="badge-role">J1</span>
+                <span id="lobby-role-texte">Vous êtes Joueur 1 (Sud)</span>
+            </div>
+
+            <div id="lobby-attente" class="hidden">
+                <div class="attente-animation">
+                    <div class="graine-bounce"></div>
+                    <div class="graine-bounce delay-1"></div>
+                    <div class="graine-bounce delay-2"></div>
+                </div>
+                <p>En attente d'un adversaire...</p>
+                <p class="lobby-hint">Envoyez le lien à un ami pour commencer !</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ JEU PRINCIPAL ============ -->
+    <div id="wrapper-principal" class="hidden">
+        <header>
+            <h1>Songho</h1>
+            <p class="subtitle">Multijoueur Temps Réel</p>
+        </header>
+
+        <div id="panneau-notification" class="hidden">
+            <span id="texte-erreur">Alerte Arbitrage</span>
+        </div>
+
+        <!-- Indicateur de latence -->
+        <div id="barre-info">
+            <div id="indicateur-ping">
+                <span class="ping-dot"></span>
+                <span id="ping-valeur">-- ms</span>
+            </div>
+            <div id="statut-connexion">
+                <span class="connexion-dot en-ligne"></span>
+                <span id="texte-connexion">Connecté</span>
+            </div>
+        </div>
+
+        <div id="tableau-scores">
+            <div class="bloc-score" id="bloc-j2">
+                <span class="label">Joueur 2 (Nord)</span>
+                <span class="valeur" id="score-j2">0</span>
+            </div>
+            <div id="affichage-central-tour">Initialisation...</div>
+            <div class="bloc-score" id="bloc-j1">
+                <span class="label">Joueur 1 (Sud)</span>
+                <span class="valeur" id="score-j1">0</span>
+            </div>
+        </div>
+
+        <div id="plateau-songo-bois">
+            <div class="bordure-interne">
+                
+                <div class="territoire-rangee" id="camp-nord">
+                    <div class="case-trou" data-index="13"><div class="index-label">N7</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="12"><div class="index-label">N6</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="11"><div class="index-label">N5</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="10"><div class="index-label">N4</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="9"><div class="index-label">N3</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="8"><div class="index-label">N2</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="7"><div class="index-label">N1</div><div class="compteur-graines">5</div></div>
+                </div>
+
+                <div class="axe-central-bois"></div>
+
+                <div class="territoire-rangee" id="camp-sud">
+                    <div class="case-trou" data-index="0"><div class="index-label">S1</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="1"><div class="index-label">S2</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="2"><div class="index-label">S3</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="3"><div class="index-label">S4</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="4"><div class="index-label">S5</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="5"><div class="index-label">S6</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="6"><div class="index-label">S7</div><div class="compteur-graines">5</div></div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="zone-actions">
+            <button id="btn-recommencer">Réinitialiser le Tablier</button>
+            <div id="statut-terminal">Instance active : WebSocket</div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

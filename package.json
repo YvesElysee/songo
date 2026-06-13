@@ -1,0 +1,21 @@
+{
+  "name": "songo",
+  "version": "1.0.0",
+  "description": "Jeu traditionnel Songo - Multijoueur temps réel avec Socket.io",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["songo", "jeu", "traditionnel", "cameroun", "multijoueur"],
+  "author": "Mballa Yves Elysée",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.0",
+    "socket.io": "^4.8.0",
+    "cors": "^2.8.5"
+  }
+}

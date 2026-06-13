@@ -1,0 +1,199 @@
+/* style.css */
+body {
+    background: radial-gradient(circle, #2e1c0c 0%, #140b04 100%);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #f5f5f5;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#wrapper-principal {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 36px;
+    margin: 0;
+    color: #d4a373;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 0px 4px 6px rgba(0,0,0,0.6);
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #a3b18a;
+    margin: 5px 0 25px 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* SYSTEME DE NOTIFICATIONS AVANCE (ALERTES DU PROFESSEUR) */
+#panneau-notification {
+    background: linear-gradient(90deg, #b71c1c 0%, #e53935 100%);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.4);
+    border: 2px solid #ff8a80;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* PANNEAU DE CONTROLE DES SCORES */
+#tableau-scores {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #3d2511;
+    padding: 15px 30px;
+    border-radius: 12px;
+    border: 3px solid #5c3a21;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.bloc-score {
+    display: flex;
+    flex-direction: column;
+}
+
+.bloc-score .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #ccd5ae;
+}
+
+.bloc-score .valeur {
+    font-size: 32px;
+    font-weight: bold;
+    color: #faedcd;
+}
+
+#affichage-central-tour {
+    font-size: 16px;
+    font-weight: bold;
+    background: #e63946;
+    padding: 8px 20px;
+    border-radius: 20px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* MODELISATION REALE DU PLATEAU DE BOIS EXOTIQUE (BANC) */
+#plateau-songo-bois {
+    background: #5c3a21 url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0px 25px 50px rgba(0,0,0,0.8), inset 0px 4px 10px rgba(255,255,255,0.2);
+    border: 8px solid #3e2411;
+}
+
+.bordure-interne {
+    border: 3px dashed #341f0e;
+    padding: 15px;
+    border-radius: 18px;
+}
+
+.territoire-rangee {
+    display: flex;
+    justify-content: space-around;
+    margin: 10px 0;
+}
+
+.axe-central-bois {
+    height: 12px;
+    background: #2b1a0e;
+    border-radius: 6px;
+    margin: 20px 0;
+    box-shadow: inset 0 3px 5px rgba(0,0,0,0.6);
+}
+
+/* STRUCTURE DES TROUS CYLINDRIQUES (CASES) */
+.case-trou {
+    width: 80px;
+    height: 80px;
+    background: #26140a;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: inset 0px 12px 15px rgba(0,0,0,0.85), 0px 2px 3px rgba(255,255,255,0.1);
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* DYNAMISME DES CASES SELON LE TOUR ACTIF */
+.case-active {
+    border: 3px solid #d4a373;
+    box-shadow: inset 0px 12px 15px rgba(0,0,0,0.85), 0px 0px 15px #d4a373;
+}
+
+.case-verrouillee {
+    cursor: not-allowed !important;
+    opacity: 0.65;
+}
+
+.compteur-graines {
+    font-size: 28px;
+    font-weight: bold;
+    color: #faedcd;
+    text-shadow: 0px 2px 4px rgba(0,0,0,0.9);
+    z-index: 2;
+}
+
+.index-label {
+    position: absolute;
+    top: -18px;
+    font-size: 10px;
+    color: #a3b18a;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#camp-nord .index-label {
+    top: unset;
+    bottom: -18px;
+}
+
+/* ACTIONS BUTTONS */
+.zone-actions {
+    margin-top: 25px;
+}
+
+#btn-recommencer {
+    background-color: #d4a373;
+    color: #140b04;
+    border: none;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.4);
+    transition: background 0.2s;
+}
+
+#btn-recommencer:hover {
+    background-color: #faedcd;
+}
+
+#statut-terminal {
+    font-size: 11px;
+    color: #a3b18a;
+    margin-top: 15px;
+    font-family: monospace;
+}

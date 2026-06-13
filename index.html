@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mballa Yves Elysée</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+    <div id="wrapper-principal">
+        <header>
+            <h1> Songho </h1>
+            <p class="subtitle"> Ceci est une présentation de la version distante </p>
+        </header>
+
+        <div id="panneau-notification" class="hidden">
+            <span id="texte-erreur">Alerte Arbitrage</span>
+        </div>
+
+        <div id="tableau-scores">
+            <div class="bloc-score" id="bloc-j2">
+                <span class="label">Joueur 2 (Nord)</span>
+                <span class="valeur" id="score-j2">0</span>
+            </div>
+            <div id="affichage-central-tour">Initialisation...</div>
+            <div class="bloc-score" id="bloc-j1">
+                <span class="label">Joueur 1 (Sud)</span>
+                <span class="valeur" id="score-j1">0</span>
+            </div>
+        </div>
+
+        <div id="plateau-songo-bois">
+            <div class="bordure-interne">
+                
+                <div class="territoire-rangee" id="camp-nord">
+                    <div class="case-trou" data-index="13"><div class="index-label">N7</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="12"><div class="index-label">N6</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="11"><div class="index-label">N5</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="10"><div class="index-label">N4</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="9"><div class="index-label">N3</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="8"><div class="index-label">N2</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="7"><div class="index-label">N1</div><div class="compteur-graines">5</div></div>
+                </div>
+
+                <div class="axe-central-bois"></div>
+
+                <div class="territoire-rangee" id="camp-sud">
+                    <div class="case-trou" data-index="0"><div class="index-label">S1</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="1"><div class="index-label">S2</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="2"><div class="index-label">S3</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="3"><div class="index-label">S4</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="4"><div class="index-label">S5</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="5"><div class="index-label">S6</div><div class="compteur-graines">5</div></div>
+                    <div class="case-trou" data-index="6"><div class="index-label">S7</div><div class="compteur-graines">5</div></div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="zone-actions">
+            <button id="btn-recommencer">Réinitialiser le Tablier</button>
+            <div id="statut-terminal">Instance active : attribution...</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
