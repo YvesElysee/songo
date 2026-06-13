@@ -5,6 +5,7 @@ const socket = io();
 let roleJoueur = 0;
 let animationEnCours = false;
 let partieComplete = false;
+let dernierEtatPartie = null;
 
 // ======================== ÉLÉMENTS DOM ========================
 const ecranLobby = document.getElementById("ecran-lobby");
@@ -54,13 +55,13 @@ socket.on("adversaireDeconnecte", (data) => {
     afficherAlerteArbitrage(data.message);
 });
 
-// ======================== ÉTAT DU JEU ========================
 socket.on("etatPartie", (data) => {
     if (!partieComplete && data.nbJoueurs >= 2) {
         partieComplete = true;
         ecranLobby.classList.add("hidden");
         wrapperPrincipal.classList.remove("hidden");
     }
+    dernierEtatPartie = data;
     if (animationEnCours) return;
     mettreAJourPlateau(data);
 });
@@ -182,20 +183,26 @@ function animerCompteurGraines(compteurElement, cible) {
 // ======================== ANIMATION SEMAILLES ========================
 function animerSemaillesSequentielles(indexDepart) {
     animationEnCours = true;
-    const casesTrous = document.querySelectorAll(".case-trou");
-    const compteurDepart = casesTrous[indexDepart].querySelector(".compteur-graines");
-    let grainesADistribuer = parseInt(compteurDepart.textContent, 10) || 0;
+    const caseDepart = document.querySelector(`.case-trou[data-index="${indexDepart}"]`);
+    const compteurDepart = caseDepart ? caseDepart.querySelector(".compteur-graines") : null;
+    let grainesADistribuer = compteurDepart ? (parseInt(compteurDepart.textContent, 10) || 0) : 0;
     if (grainesADistribuer === 0) { animationEnCours = false; return; }
-    compteurDepart.textContent = "0";
+    if (compteurDepart) {
+        compteurDepart.textContent = "0";
+    }
     let currentIndex = indexDepart;
     let grainesSemees = 0;
     const VITESSE = 300;
 
     function deposerSuivante() {
         if (grainesSemees < grainesADistribuer) {
-            currentIndex = (currentIndex + 1) % 14;
-            if (currentIndex === indexDepart) currentIndex = (currentIndex + 1) % 14;
-            const compteur = casesTrous[currentIndex].querySelector(".compteur-graines");
+            // Avancer à la case suivante (sens horaire modulo 14)
+            currentIndex = (currentIndex - 1 + 14) % 14;
+            if (currentIndex === indexDepart) {
+                currentIndex = (currentIndex - 1 + 14) % 14;
+            }
+            const caseCourante = document.querySelector(`.case-trou[data-index="${currentIndex}"]`);
+            const compteur = caseCourante ? caseCourante.querySelector(".compteur-graines") : null;
             if (compteur) {
                 let val = parseInt(compteur.textContent, 10) || 0;
                 compteur.textContent = val + 1;
@@ -207,6 +214,9 @@ function animerSemaillesSequentielles(indexDepart) {
             setTimeout(deposerSuivante, VITESSE);
         } else {
             animationEnCours = false;
+            if (dernierEtatPartie) {
+                mettreAJourPlateau(dernierEtatPartie);
+            }
         }
     }
     setTimeout(deposerSuivante, VITESSE);

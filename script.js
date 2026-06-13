@@ -27,6 +27,7 @@ function afficherAlerteArbitrage(msg) { if (animationEnCours) return;
 
 //Requête AJAX (GET avec fetch) : Synchronise en continu le plateau via le DOM
 function rafraichirTableauDeJeu() {
+    if (animationEnCours) return;
     // Requête HTTP GET vers le serveur PHP pour obtenir l'état actuel de la partie en JSON
     fetch(ENDPOINT_PHP)
         .then(response => {
@@ -154,8 +155,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // Écouteur d'événements sur les cases : application d'un écouteur click natif sur chaque trou du Songo
     const casesTrous = document.querySelectorAll(".case-trou");
     casesTrous.forEach(caseElement => {
-        if (animationEnCours) return;
         caseElement.addEventListener("click", function () {
+            if (animationEnCours) return;
             // Lors du clic, lecture immédiate de l'attribut data-index pour identifier la case sélectionnée
             let indexCase = parseInt(caseElement.getAttribute("data-index"), 10);
             executerSemailles(indexCase); // Transmission immédiate du coup à la fonction réseau POST
@@ -234,9 +235,9 @@ function animerCompteurGraines(compteurElement, cible) {
 function animerSemaillesSequentielles(indexDepart, reponseServeur) {
     animationEnCours = true; // On lève le verrou pour figer le polling réseau et les clics
 
-    const casesTrous = document.querySelectorAll(".case-trou");
-    const compteurDepart = casesTrous[indexDepart].querySelector(".compteur-graines");
-    let grainesADistribuer = parseInt(compteurDepart.textContent, 10) || 0;
+    const caseDepart = document.querySelector(`.case-trou[data-index="${indexDepart}"]`);
+    const compteurDepart = caseDepart ? caseDepart.querySelector(".compteur-graines") : null;
+    let grainesADistribuer = compteurDepart ? (parseInt(compteurDepart.textContent, 10) || 0) : 0;
 
     // Si la case était déjà vide, on applique directement le serveur et on s'arrête
     if (grainesADistribuer === 0) {
@@ -246,26 +247,28 @@ function animerSemaillesSequentielles(indexDepart, reponseServeur) {
     }
 
     // 1. Ramassage visuel : on vide immédiatement la case sur laquelle on a appuyé
-    compteurDepart.textContent = "0";
+    if (compteurDepart) {
+        compteurDepart.textContent = "0";
+    }
 
     let currentIndex = indexDepart;
     let grainesSemees = 0;
-    const VITESSE_SEMAILLE = 350; // 350ms entre chaque case (Régler ici pour aller encore plus lentement)
+    const VITESSE_SEMAILLE = 350; // 350ms entre chaque case
 
     // 2. Fonction interne récursive pour égrener pas à pas
     function deposerGraineSuivante() {
-        setTimeout(()=>{ 
-    if (grainesSemees < grainesADistribuer) {
-            // Avancer à la case suivante (sens anti-horaire modulo 14)
-            currentIndex = (currentIndex + 1) % 14;
+        if (grainesSemees < grainesADistribuer) {
+            // Avancer à la case suivante (sens horaire modulo 14)
+            currentIndex = (currentIndex - 1 + 14) % 14;
 
             // Règle stricte du Songo : Saut de la case de départ si on effectue un tour complet
             if (currentIndex === indexDepart) {
-                currentIndex = (currentIndex + 1) % 14;
+                currentIndex = (currentIndex - 1 + 14) % 14;
             }
 
             // Ajouter une graine visuellement dans la case courante du DOM
-            const compteurCourant = casesTrous[currentIndex].querySelector(".compteur-graines");
+            const caseCourante = document.querySelector(`.case-trou[data-index="${currentIndex}"]`);
+            const compteurCourant = caseCourante ? caseCourante.querySelector(".compteur-graines") : null;
             if (compteurCourant) {
                 let grainesActuelles = parseInt(compteurCourant.textContent, 10) || 0;
                 compteurCourant.textContent = grainesActuelles + 1;
@@ -286,9 +289,8 @@ function animerSemaillesSequentielles(indexDepart, reponseServeur) {
                 afficherAlerteArbitrage(reponseServeur.message);
             }
         }
-    
-        }, 250)
+    }
 
     // Lancement du premier dépôt après un petit temps d'attente initial
-    //setTimeout(deposerGraineSuivante, VITESSE_SEMAILLE);
-} }
+    setTimeout(deposerGraineSuivante, VITESSE_SEMAILLE);
+}
